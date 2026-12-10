@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Plataforma de Intercambio y Mudanza Solidaria</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <h1>Gestión de Entrega y Equipamiento</h1>
+      <div class="color-legend" aria-label="Leyenda de estados">
+        <span class="pill pill-blue">Sistema Central (60%)</span>
+        <span class="pill pill-yellow">Gestión y Filtros (30%)</span>
+        <span class="pill pill-green">Acción y Confirmación (10%)</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-stack">
+    <!-- =========================================================
+         SEGMENTO 1: PERSONA QUE DEBÍA LIBERAR ESPACIO ANTES DE SU MUDANZA
+         ========================================================= -->
+    <section class="segment-wrapper" id="segmento-1" aria-labelledby="titulo-seg-1">
+      <div class="segment-header">
+        <span class="segment-badge">Segmento 1</span>
+        <h2 id="titulo-seg-1">Persona que debía liberar espacio antes de su mudanza</h2>
+        <span class="key-concept">Estado clave: <strong>Está disponible</strong></span>
+      </div>
+
+      <div class="segment-grid">
+        <!-- Columna Izquierda Segmento 1 -->
+        <div class="grid-col">
+          <!-- Cuadro 1A: Lista de consultas con etiquetas -->
+          <article class="card card-blue">
+            <div class="card-title-row">
+              <h3>Lista de consultas recibidas</h3>
+              <span class="counter-chip" id="seg1-query-count">4 consultas</span>
+            </div>
+            <p class="card-hint">Consultas activas de interesados antes de la mudanza.</p>
+            <ul class="item-list" id="seg1-queries-list"></ul>
+          </article>
+
+          <!-- Cuadro 1B: Filtros de consultas por etiquetas, tiempo y cantidad -->
+          <article class="card card-yellow">
+            <div class="card-title-row">
+              <h3>Filtros de consultas</h3>
+              <button type="button" class="btn-link" id="seg1-reset-filters">Limpiar</button>
+            </div>
+            <div class="filter-controls">
+              <div class="field-group">
+                <label for="seg1-filter-tag">Etiqueta de categoría</label>
+                <select id="seg1-filter-tag">
+                  <option value="todas">Todas las etiquetas</option>
+                  <option value="Muebles">Muebles</option>
+                  <option value="Electrónica">Electrónica</option>
+                  <option value="Cajas">Cajas</option>
+                  <option value="Decoración">Decoración</option>
+                </select>
+              </div>
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label for="seg1-filter-time">Tiempo (días máx.)</label>
+                  <input type="number" id="seg1-filter-time" min="1" max="30" placeholder="Ej. 7" />
+                </div>
+                <div class="field-group">
+                  <label for="seg1-filter-qty">Cantidad mín. objetos</label>
+                  <input type="number" id="seg1-filter-qty" min="1" max="50" placeholder="Ej. 2" />
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Columna Derecha Segmento 1 -->
+        <div class="grid-col">
+          <!-- Cuadro 1C: Registro simple de objetos -->
+          <article class="card card-yellow">
+            <div class="card-title-row">
+              <h3>Registro simple de objetos</h3>
+              <span class="status-pill status-available">Está disponible</span>
+            </div>
+            <form id="seg1-register-form" class="simple-form">
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label for="seg1-obj-name">Nombre del objeto</label>
+                  <input type="text" id="seg1-obj-name" placeholder="Ej. Escritorio plegable" required />
+                </div>
+                <div class="field-group">
+                  <label for="seg1-obj-tag">Etiqueta</label>
+                  <select id="seg1-obj-tag">
+                    <option value="Muebles">Muebles</option>
+                    <option value="Electrónica">Electrónica</option>
+                    <option value="Cajas">Cajas</option>
+                    <option value="Decoración">Decoración</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label for="seg1-obj-qty">Cantidad</label>
+                  <input type="number" id="seg1-obj-qty" min="1" max="50" value="1" required />
+                </div>
+                <div class="field-group">
+                  <label for="seg1-obj-info">Información breve</label>
+                  <input type="text" id="seg1-obj-info" placeholder="Ej. Buen estado, listo hoy" required />
+                </div>
+              </div>
+              <button type="submit" class="btn-green btn-full-mobile">Registrar objeto disponible</button>
+            </form>
+          </article>
+
+          <!-- Cuadro 1D: Objetos disponibles para entrega y la información -->
+          <article class="card card-blue">
+            <div class="card-title-row">
+              <h3>Objetos disponibles para entrega</h3>
+              <span class="status-pill status-available">Está disponible</span>
+            </div>
+            <ul class="item-list compact-list" id="seg1-available-list"></ul>
+          </article>
+
+          <!-- Cuadro 1E: Sugerencia IA (a la derecha del filtro) -->
+          <article class="card card-ai" id="seg1-ai-box">
+            <div class="card-title-row">
+              <h3>Sugerencia IA · Prioridad de entrega</h3>
+              <button type="button" class="btn-small-blue" id="seg1-refresh-ai">Actualizar IA</button>
+            </div>
+            <p class="ai-text" id="seg1-ai-text">
+              Analizando consultas y objetos registrados...
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEGMENTO 2: PERSONA INTERESADA EN EQUIPOS PARA SU HABITACIÓN
+         ========================================================= -->
+    <section class="segment-wrapper" id="segmento-2" aria-labelledby="titulo-seg-2">
+      <div class="segment-header">
+        <span class="segment-badge">Segmento 2</span>
+        <h2 id="titulo-seg-2">Persona interesada en equipos para su habitación</h2>
+        <span class="key-concept">Dato clave: <strong>Ubicación</strong></span>
+      </div>
+
+      <div class="segment-grid">
+        <!-- Columna Izquierda Segmento 2 -->
+        <div class="grid-col">
+          <!-- Cuadro 2A: Objetos disponibles con etiquetas -->
+          <article class="card card-blue">
+            <div class="card-title-row">
+              <h3>Equipos disponibles para habitación</h3>
+              <span class="counter-chip" id="seg2-selected-count">2 seleccionados</span>
+            </div>
+            <p class="card-hint">Selecciona los equipos para calcular el esfuerzo de recojo.</p>
+            <ul class="item-list" id="seg2-items-list"></ul>
+          </article>
+
+          <!-- Cuadro 2B: Filtrado por etiquetas con Check (✓) o Aspa (✗) -->
+          <article class="card card-yellow">
+            <div class="card-title-row">
+              <h3>Filtrado por etiquetas activadas</h3>
+              <span class="card-hint">✓ Activo / ✗ Inactivo</span>
+            </div>
+            <div class="toggle-tags-grid" id="seg2-tag-toggles">
+              <button type="button" class="tag-toggle active" data-filter="disponible">
+                <span class="toggle-mark">✓</span>
+                <span>Disponibilidad inmediata</span>
+              </button>
+              <button type="button" class="tag-toggle active" data-filter="cantidad">
+                <span class="toggle-mark">✓</span>
+                <span>Cantidad &ge; 1 unidad</span>
+              </button>
+              <button type="button" class="tag-toggle active" data-filter="usoCorto">
+                <span class="toggle-mark">✓</span>
+                <span>Tiempo de uso &le; 1 año</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Columna Derecha Segmento 2 -->
+        <div class="grid-col">
+          <!-- Cuadro 2C: Cálculo de esfuerzo (distancia) -->
+          <article class="card card-yellow">
+            <div class="card-title-row">
+              <h3>Cálculo de esfuerzo y distancia</h3>
+              <span class="status-pill status-location">Ubicación</span>
+            </div>
+            <div class="effort-form">
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label for="seg2-location-text">Ubicación de recojo</label>
+                  <input type="text" id="seg2-location-text" value="Miraflores - Parque Central" />
+                </div>
+                <div class="field-group">
+                  <label for="seg2-distance-km">Distancia en km</label>
+                  <input type="number" id="seg2-distance-km" step="0.1" min="0.1" value="3.4" />
+                </div>
+              </div>
+              <div class="effort-summary-bar">
+                <div class="effort-stat">
+                  <span class="label-mini">Cantidad a recoger:</span>
+                  <strong id="seg2-pickup-qty">2 equipos</strong>
+                </div>
+                <div class="effort-stat">
+                  <span class="label-mini">Esfuerzo total estimado:</span>
+                  <strong id="seg2-effort-result">Pendiente</strong>
+                </div>
+                <button type="button" class="btn-green btn-full-mobile" id="seg2-calc-btn">Calcular esfuerzo</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cuadro 2D: Mapa interactivo de ubicación de recojo -->
+          <article class="card card-blue">
+            <div class="card-title-row">
+              <h3>Mapa interactivo · Ubicación de recojo</h3>
+              <span class="card-hint">Toca un punto del mapa</span>
+            </div>
+            <div class="map-container" id="seg2-map" role="region" aria-label="Mapa interactivo de ubicación de recojo">
+              <svg viewBox="0 0 400 180" class="map-svg" id="seg2-map-svg">
+                <rect x="0" y="0" width="400" height="180" fill="#dbeafe" />
+                <path d="M0,45 L400,45 M0,95 L400,95 M0,145 L400,145 M80,0 L80,180 M200,0 L200,180 M310,0 L310,180" stroke="#93c5fd" stroke-width="4" />
+                <path d="M20,165 Q180,110 380,25" stroke="#facc15" stroke-width="5" fill="none" stroke-dasharray="8,4" />
+                <circle cx="65" cy="145" r="7" fill="#1e3a8a" />
+                <text x="76" y="149" font-size="10" fill="#1e3a8a" font-weight="bold">Tu habitación</text>
+                <line id="map-route-line" x1="65" y1="145" x2="235" y2="72" stroke="#16a34a" stroke-width="3" />
+                <g class="map-pin" data-loc="San Isidro - Av. Principal" data-km="1.8" data-x="140" data-y="110">
+                  <circle cx="140" cy="110" r="11" fill="#eab308" stroke="#1e3a8a" stroke-width="2" />
+                  <text x="140" y="94" text-anchor="middle" font-size="10" fill="#0f2a4a" font-weight="bold">1.8 km</text>
+                </g>
+                <g class="map-pin active-pin" data-loc="Miraflores - Parque Central" data-km="3.4" data-x="235" data-y="72">
+                  <circle cx="235" cy="72" r="12" fill="#16a34a" stroke="#0f2a4a" stroke-width="2" />
+                  <text x="235" y="55" text-anchor="middle" font-size="10" fill="#0f2a4a" font-weight="bold">3.4 km</text>
+                </g>
+                <g class="map-pin" data-loc="Surco - Zona Universitaria" data-km="6.2" data-x="335" data-y="38">
+                  <circle cx="335" cy="38" r="11" fill="#eab308" stroke="#1e3a8a" stroke-width="2" />
+                  <text x="335" y="22" text-anchor="middle" font-size="10" fill="#0f2a4a" font-weight="bold">6.2 km</text>
+                </g>
+              </svg>
+              <div class="map-footer-info">
+                <span><strong>Ubicación activa:</strong> <span id="seg2-map-label">Miraflores - Parque Central</span></span>
+                <span><strong>Distancia:</strong> <span id="seg2-map-km">3.4 km</span></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cuadro 2E: Sugerencia IA (se resalta al calcular el esfuerzo total) -->
+          <article class="card card-ai" id="seg2-ai-box">
+            <div class="card-title-row">
+              <h3>Sugerencia IA · Equipamiento recomendado</h3>
+              <span class="ai-status-badge" id="seg2-ai-badge">Esperando cálculo</span>
+            </div>
+            <p class="ai-text" id="seg2-ai-text">
+              Selecciona equipos y pulsa "Calcular esfuerzo" para resaltar los artículos óptimos para tu habitación.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEGMENTO 3: PERSONA INTERESADA EN ENTREGAR PRODUCTOS
+         ========================================================= -->
+    <section class="segment-wrapper" id="segmento-3" aria-labelledby="titulo-seg-3">
+      <div class="segment-header">
+        <span class="segment-badge">Segmento 3</span>
+        <h2 id="titulo-seg-3">Persona interesada en entregar productos</h2>
+        <span class="key-concept">Indicador clave: <strong>Cantidad total</strong></span>
+      </div>
+
+      <div class="segment-grid">
+        <!-- Columna Izquierda Segmento 3 -->
+        <div class="grid-col">
+          <!-- Cuadro 3A: Lista de objetos que necesita con etiquetas -->
+          <article class="card card-blue">
+            <div class="card-title-row">
+              <h3>Lista de objetos que necesita</h3>
+              <span class="card-hint">Toca para comprometer entrega</span>
+            </div>
+            <ul class="item-list" id="seg3-needed-list"></ul>
+          </article>
+
+          <!-- Cuadro 3B: Activador de comandos de voz -->
+          <article class="card card-yellow">
+            <div class="card-title-row">
+              <h3>Activador de comandos de voz</h3>
+              <span class="voice-state-pill" id="seg3-voice-pill">
+                <span id="seg3-voice-mark">✗</span> <span id="seg3-voice-status">Desactivado</span>
+              </span>
+            </div>
+            <div class="voice-box">
+              <button type="button" class="mic-button" id="seg3-mic-btn" aria-pressed="false" title="Activar o desactivar micrófono">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                  <line x1="12" y1="19" x2="12" y2="22"></line>
+                </svg>
+                <span id="seg3-mic-btn-label">Activar voz</span>
+              </button>
+              <div class="voice-feedback">
+                <p id="seg3-voice-log">Pulsa el micrófono para dictar compromiso (ej. "Comprometer 2 lámparas").</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Columna Derecha Segmento 3 -->
+        <div class="grid-col">
+          <!-- Cuadro 3C: Contactar con la persona -->
+          <article class="card card-yellow">
+            <div class="card-title-row">
+              <h3>Contactar con la persona</h3>
+              <span class="status-pill status-contact">Directo</span>
+            </div>
+            <div class="contact-card-grid">
+              <div class="contact-field">
+                <span class="label-mini">Nombre</span>
+                <strong id="seg3-contact-name">Valeria Mendoza</strong>
+              </div>
+              <div class="contact-field">
+                <span class="label-mini">Contacto</span>
+                <strong id="seg3-contact-info">+51 987 654 321 · valeria.m@correo.pe</strong>
+              </div>
+              <div class="contact-field full-span">
+                <span class="label-mini">Objeto que se dio</span>
+                <strong id="seg3-contact-item">Lámpara LED de escritorio</strong>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cuadro 3D: Cantidad que se ha comprometido (siempre resaltada) -->
+          <article class="card card-blue committed-highlight" id="seg3-committed-box">
+            <div class="card-title-row">
+              <h3>Cantidad que se ha comprometido</h3>
+              <div class="total-counter-badge" id="seg3-total-badge">
+                <span>Cantidad total:</span>
+                <strong id="seg3-total-counter">3</strong>
+              </div>
+            </div>
+            <ul class="item-list compact-list" id="seg3-committed-list"></ul>
+            <div class="committed-actions">
+              <button type="button" class="btn-green btn-full-mobile" id="seg3-recalc-btn">Confirmar Cantidad total</button>
+              <span class="calc-state-note" id="seg3-calc-note">Resaltado activo (sin cálculo final)</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
